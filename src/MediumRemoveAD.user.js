@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Medium: 刪除要求註冊的蓋版廣告
-// @version      0.1.0
-// @description  按下 Ctrl+Delete 快速刪除 ChatGPT 聊天記錄
+// @version      0.2.0
+// @description  刪除 Medium 要求註冊的蓋版廣告，並在載入後自動跳到末端再返回頂端
 // @license      MIT
 // @homepage     https://blog.miniasp.com/
 // @homepageURL  https://blog.miniasp.com/
@@ -35,6 +35,23 @@
                     div.parentNode.removeChild(div);
                 }
             });
+
+            // 導航延遲功能：等待 1 秒後跳到末端，再等 1 秒跳回頂端
+            setTimeout(() => {
+                // 跳到頁面末端
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+
+                // 再等 1 秒後跳回頂端
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }, 1000);
+            }, 1000);
         }
     });
 
